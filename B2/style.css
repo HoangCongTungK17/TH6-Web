@@ -1,0 +1,307 @@
+/* --- Bước 2: Style chung --- */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9; /* Màu nền trang */
+    color: #333;
+}
+
+/* Giới hạn độ rộng nội dung chính và căn giữa */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    color: #2c3e50;
+}
+
+/* --- Bước 3: Styling Header và Nav --- */
+header {
+    background-color: #2c3e50; /* Màu tối */
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    color: white;
+    margin: 0;
+    font-size: 2rem;
+}
+
+nav ul {
+    /* Sử dụng flexbox để tạo menu ngang */
+    display: flex;
+    justify-content: center;
+    
+    /* Loại bỏ style mặc định của list */
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 15px; /* Khoảng cách giữa các mục menu */
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding-bottom: 5px;
+    transition: border-bottom 0.2s ease-in-out;
+}
+
+nav a:hover {
+    border-bottom: 2px solid #3498db; /* Hiệu ứng gạch chân khi hover */
+}
+
+/* --- Bước 7, 8, 10: Danh sách sản phẩm --- */
+.danh-sach-san-pham-container h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Sử dụng flexbox cho layout cột (Desktop) */
+.danh-sach-san-pham {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép xuống dòng */
+    gap: 20px; /* Khoảng cách giữa các sản phẩm */
+    justify-content: center;
+}
+
+.san-pham {
+    /* Mỗi sản phẩm chiếm ~30% (flex: 1 1 300px)
+      Nghĩa là: co/giãn (1), ưu tiên co/giãn (1), độ rộng cơ bản (300px)
+      Điều này giúp chúng tự chia 3 cột trên màn hình lớn 
+    */
+    flex: 1 1 300px;
+    max-width: 350px; /* Giới hạn độ rộng tối đa */
+    
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.san-pham:hover {
+    transform: translateY(-5px); /* Hiệu ứng nhấc lên khi hover */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Bước 18: Đảm bảo ảnh responsive */
+.san-pham img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.san-pham h3 {
+    font-size: 1.3rem;
+    margin-top: 0;
+}
+
+.san-pham .gia {
+    font-weight: bold;
+    color: #e74c3c; /* Giá màu đỏ nổi bật */
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* --- Bước 11, 12, 13, 14: Form và Footer --- */
+.lien-he {
+    text-align: center;
+    margin-top: 40px;
+}
+
+form {
+    max-width: 600px; /* Tăng độ rộng form một chút */
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #ffffff;
+    text-align: left; /* Căn lề trái cho nội dung form */
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Style cho input và textarea */
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box; /* Quan trọng để padding không làm vỡ layout */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Style cho nút gửi */
+form button {
+    background-color: #3498db; /* Màu nền nổi bật */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+/* Hiệu ứng hover cho nút */
+form button:hover {
+    background-color: #2980b9;
+}
+
+/* Bước 15: Footer */
+footer {
+    text-align: center;
+    background-color: #2c3e50; /* Giống header */
+    color: #aaa; /* Chữ xám nhạt */
+    padding: 20px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+
+/* --- Bước 16, 17, 18: Thiết kế Responsive --- */
+
+/* Sử dụng cho màn hình điện thoại và máy tính bảng nhỏ (dưới 768px) */
+@media (max-width: 768px) {
+    
+    /* Menu dọc trên mobile */
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin: 8px 0; /* Khoảng cách menu dọc */
+    }
+
+    /* Tăng độ rộng sản phẩm để hiển thị tốt hơn trên tablet */
+    .san-pham {
+        flex-basis: 45%; /* 2 cột trên tablet */
+        max-width: 45%;
+    }
+}
+
+
+/* Sử dụng cho màn hình điện thoại (dưới 600px) */
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    /* Chuyển danh sách sản phẩm thành 1 cột */
+    .danh-sach-san-pham {
+        flex-direction: column;
+    }
+
+    .san-pham {
+        /* Sản phẩm chiếm 100% độ rộng (trừ lề) */
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    /* Điều chỉnh lề cho form trên mobile */
+    form {
+        padding: 15px;
+    }
+
+.hidden {
+    display: none;
+}
+
+/* Style cho nút "Thêm sản phẩm" */
+.toggle-form-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+#toggle-form-btn {
+    background-color: #27ae60; /* Màu xanh lá */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+#toggle-form-btn:hover {
+    background-color: #229954;
+}
+
+/* Style cho form thêm sản phẩm (tái sử dụng style form cũ) */
+#add-product-section {
+    /* Dùng lại style của .lien-he */
+    text-align: center;
+    margin-top: 40px;
+}
+#add-product-form {
+    /* Dùng lại style của form liên hệ */
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #ffffff;
+    text-align: left;
+}
+/* Nút submit của form mới */
+#add-product-form button {
+    background-color: #27ae60;
+}
+#add-product-form button:hover {
+    background-color: #229954;
+}
+
+
+/* Style cho ô tìm kiếm  */
+.tim-kiem-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+.tim-kiem-container label {
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+#search-input {
+    padding: 10px;
+    font-size: 1rem;
+    width: 60%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+}
